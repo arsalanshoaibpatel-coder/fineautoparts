@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cart — Fine Auto Parts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .cart-head {
+    padding: 24px 0 12px;
+  }
+  .cart-head h1 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: clamp(36px, 5vw, 64px);
+    letter-spacing: -0.025em; line-height: 1.0;
+    margin-top: 8px;
+  }
+  .cart-head .meta {
+    color: var(--steel);
+    margin-top: 14px; font-size: 15px;
+  }
+  .cart-head .meta strong { color: var(--ink); font-weight: 600; }
+
+  /* checkout progress */
+  .progress {
+    display: flex; gap: 0;
+    margin: 32px 0;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--off);
+  }
+  .progress .step {
+    flex: 1;
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px;
+    border-right: 1px solid var(--line);
+    color: var(--steel);
+  }
+  .progress .step:last-child { border-right: 0; }
+  .progress .step.active { background: var(--paper); color: var(--ink); }
+  .progress .step.done { color: var(--ink); }
+  .progress .step .n {
+    width: 26px; height: 26px;
+    display: grid; place-items: center;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .progress .step.active .n { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+  .progress .step.done .n { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+  /* main grid */
+  .cart-main {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 56px;
+    padding: 16px 0 96px;
+    align-items: start;
+  }
+
+  /* line items */
+  .lines-wrap {
+    border: 1px solid var(--line);
+  }
+  .lines-head, .line {
+    display: grid;
+    grid-template-columns: 100px 1fr 140px 110px 120px 40px;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 24px;
+  }
+  .lines-head {
+    background: var(--off);
+    border-bottom: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--steel); padding: 14px 24px;
+  }
+  .lines-head .col-prod { grid-column: 1 / span 2; }
+
+  .line {
+    border-bottom: 1px solid var(--line);
+  }
+  .line:last-child { border-bottom: 0; }
+  .line-img {
+    aspect-ratio: 1;
+    background: var(--off);
+    position: relative; overflow: hidden;
+  }
+  .line-info { display: flex; flex-direction: column; gap: 6px; }
+  .line-info .name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.2; color: var(--ink); }
+  .line-info .name:hover { color: var(--blue); }
+  .line-info .meta { color: var(--steel); font-size: 13px; }
+  .line-info .sku { font-family: 'JetBrains Mono', monospace; color: var(--steel); font-size: 11px; }
+  .line-info .stock {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--green); font-size: 12px; font-weight: 600;
+    margin-top: 4px;
+  }
+  .line-info .stock::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .line-qty {
+    display: flex; align-items: center;
+    border: 1px solid var(--line-2);
+    height: 40px;
+    width: fit-content;
+  }
+  .line-qty button {
+    width: 36px; height: 38px;
+    display: grid; place-items: center;
+    color: var(--ink);
+  }
+  .line-qty input {
+    width: 44px; height: 38px;
+    text-align: center;
+    border: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: 14px; outline: none; -moz-appearance: textfield;
+  }
+  .line-qty input::-webkit-outer-spin-button, .line-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+  .line-price {
+    text-align: right;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 17px;
+  }
+  .line-price .each { display: block; font-family: 'Manrope'; font-weight: 400; font-size: 12px; color: var(--steel); margin-top: 2px; }
+
+  .line-x {
+    width: 32px; height: 32px;
+    display: grid; place-items: center;
+    color: var(--steel);
+    transition: color var(--t-fast);
+  }
+  .line-x:hover { color: var(--red); }
+
+  /* below cart */
+  .cart-actions {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .promo {
+    display: flex; gap: 0; align-items: stretch;
+    border: 1px solid var(--line-2);
+    max-width: 320px;
+  }
+  .promo input {
+    flex: 1; padding: 12px 14px; font-size: 14px;
+    border: 0; outline: none;
+    min-width: 0;
+  }
+  .promo button {
+    background: var(--ink); color: var(--paper);
+    padding: 0 18px; font-weight: 600; font-size: 13px;
+  }
+
+  /* summary */
+  .summary {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    position: sticky; top: 92px;
+  }
+  .summary-head {
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--off);
+  }
+  .summary-head h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; }
+  .summary-body { padding: 24px; }
+  .sum-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 14px; }
+  .sum-row .k { color: var(--steel); }
+  .sum-row .v { font-weight: 600; color: var(--ink); }
+  .sum-row .v.discount { color: var(--green); }
+  .sum-row.divider { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 18px; }
+  .sum-row.total .k { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .sum-row.total .v { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .sum-row.total .v small { font-weight: 500; font-size: 14px; color: var(--steel); font-family: 'Manrope'; }
+
+  .checkout-btn { width: 100%; margin-top: 20px; }
+  .summary-note {
+    display: flex; gap: 10px; align-items: start;
+    margin-top: 16px; padding: 14px;
+    background: var(--blue-soft);
+    color: var(--ink);
+    font-size: 13px; line-height: 1.5;
+  }
+  .summary-note svg { flex-shrink: 0; color: var(--blue); margin-top: 2px; }
+
+  .pay-methods {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    padding: 18px 24px;
+    border-top: 1px solid var(--line);
+  }
+  .pay-tag {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--steel); letter-spacing: 0.06em;
+  }
+
+  /* shipping estimator */
+  .ship-est {
+    padding: 0 24px 22px;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+  .ship-est h4 { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel); margin-bottom: 12px; }
+  .ship-est .row { display: flex; gap: 8px; }
+  .ship-est input {
+    flex: 1; padding: 10px 12px; font-size: 13px;
+    border: 1px solid var(--line-2); outline: none;
+    text-transform: uppercase;
+  }
+  .ship-est input:focus { border-color: var(--blue); }
+  .ship-est button {
+    padding: 10px 14px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .ship-est button:hover { background: var(--ink); color: var(--paper); }
+
+  /* "you might also need" section */
+  .also-section {
+    border-top: 1px solid var(--line);
+    padding: 64px 0;
+  }
+  .also-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  }
+
+  /* trust strip */
+  .trust-strip {
+    border-top: 1px solid var(--line);
+    padding: 40px 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  }
+  .trust-strip .item {
+    padding: 0 32px;
+    border-right: 1px solid var(--line);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .trust-strip .item:first-child { padding-left: 0; }
+  .trust-strip .item:last-child { border-right: 0; padding-right: 0; }
+  .trust-strip svg { width: 30px; height: 30px; color: var(--ink); flex-shrink: 0; }
+  .trust-strip .k { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; }
+  .trust-strip .v { color: var(--steel); font-size: 13px; }
+
+  /* empty state */
+  .empty {
+    padding: 80px 24px; text-align: center;
+    border: 1px solid var(--line);
+  }
+  .empty .icon { width: 64px; height: 64px; margin: 0 auto 24px; color: var(--steel-2); }
+  .empty h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; margin-bottom: 10px; }
+  .empty p { color: var(--steel); margin-bottom: 28px; max-width: 360px; margin-left: auto; margin-right: auto; }
+
+  @media (max-width: 1024px) {
+    .cart-main { grid-template-columns: 1fr; gap: 28px; }
+    .summary { position: static; }
+    .lines-head { display: none; }
+    .line {
+      grid-template-columns: 80px 1fr auto;
+      grid-template-areas:
+        "img info x"
+        "img qty price";
+      column-gap: 16px;
+      row-gap: 12px;
+      padding: 16px 18px;
+    }
+    .line-img { grid-area: img; }
+    .line-info { grid-area: info; }
+    .line-qty { grid-area: qty; }
+    .line-price { grid-area: price; text-align: right; }
+    .line-x { grid-area: x; }
+    .also-grid { grid-template-columns: repeat(2, 1fr); }
+    .trust-strip { grid-template-columns: 1fr; }
+    .trust-strip .item { border-right: 0; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .trust-strip .item:last-child { border-bottom: 0; }
+    .progress { flex-wrap: wrap; }
+    .progress .step { min-width: 50%; }
+  }
+  @media (max-width: 720px) {
+    .progress .step { font-size: 12px; padding: 12px 14px; min-width: 100%; border-right: 0; border-bottom: 1px solid var(--line); }
+    .progress .step:last-child { border-bottom: 0; }
+    .also-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cart-actions { flex-direction: column; align-items: stretch; }
+    .promo { max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8 L12 4 L20 8 L20 16 L12 20 L4 16 Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span>
+      <span class="logo-text"><span class="l1">FINE AUTO PARTS</span><span class="l2">EST. BRAMPTON ON</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html"   class="nav-link" data-path="index.html">Home</a>
+      <a href="shop.html" class="nav-link" data-path="shop.html">Shop<span class="soon-badge">Soon</span></a>
+      <a href="about.html"   class="nav-link" data-path="about.html">About</a>
+      <a href="contact.html" class="nav-link" data-path="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="nav-burger" aria-label="Menu"><svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="2"><line x1="0" y1="2" x2="18" y2="2"/><line x1="0" y1="12" x2="18" y2="12"/></svg></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-drawer">
+  <a href="index.html">Home</a><a href="shop.html">Shop<span class="soon-badge">Soon</span></a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <div class="drawer-foot">246 Rutherford Rd S #9, Brampton, ON · (905) 999-0000</div>
+</div>
+
+<!-- ==================== HEAD ==================== -->
+<div class="container">
+  <div class="crumbs">
+    <a href="index.html">Home</a><span class="sep">/</span>
+    <span class="current">Cart</span>
+  </div>
+  <div class="cart-head">
+    <h1>Your cart</h1>
+    <p class="meta"><strong id="itemcount">3 items</strong> &nbsp;·&nbsp; ready to ship from Brampton, ON &nbsp;·&nbsp; <a href="contact.html" style="color: var(--blue); font-weight: 500;">Continue shopping →</a></p>
+  </div>
+
+  <!-- progress -->
+  <div class="progress">
+    <div class="step active"><span class="n">1</span> Cart</div>
+    <div class="step"><span class="n">2</span> Shipping &amp; address</div>
+    <div class="step"><span class="n">3</span> Payment</div>
+    <div class="step"><span class="n">4</span> Review &amp; place order</div>
+  </div>
+</div>
+
+<!-- ==================== MAIN ==================== -->
+<main class="container">
+  <div class="cart-main">
+
+    <!-- LINES -->
+    <section id="lines-section">
+      <div class="lines-wrap" id="lines-wrap">
+        <div class="lines-head">
+          <div class="col-prod">Product</div>
+          <div>Qty</div>
+          <div style="text-align:right;">Each</div>
+          <div style="text-align:right;">Total</div>
+          <div></div>
+        </div>
+
+        <div class="line">
+          <div class="line-img ph" data-ph=""></div>
+          <div class="line-info">
+            <a class="name" href="product.html">Brembo Front Brake Rotor Set, Vented 282mm</a>
+            <span class="meta">Honda Civic 2016–2021 · Sold as pair</span>
+            <span class="sku">SKU 09.A532.10</span>
+            <span class="stock">In stock · ships in 24h</span>
+          </div>
+          <div class="line-qty">
+            <button onclick="qtyChange(this, -1)">−</button>
+            <input type="number" value="1" data-price="184" oninput="recompute()" />
+            <button onclick="qtyChange(this, 1)">+</button>
+          </div>
+          <div class="line-price"><span>$184.00</span><span class="each">$184 / pair</span></div>
+          <div class="line-price line-total"><span>$184.00</span></div>
+          <button class="line-x" aria-label="Remove" onclick="removeLine(this)"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button>
+        </div>
+
+        <div class="line">
+          <div class="line-img ph" data-ph=""></div>
+          <div class="line-info">
+            <a class="name" href="product.html">Brembo NAO Brake Pad Set, Front</a>
+            <span class="meta">Honda Civic 2016–2021 · Pairs with rotors</span>
+            <span class="sku">SKU P 28 074</span>
+            <span class="stock">In stock · ships in 24h</span>
+          </div>
+          <div class="line-qty">
+            <button onclick="qtyChange(this, -1)">−</button>
+            <input type="number" value="1" data-price="78" oninput="recompute()" />
+            <button onclick="qtyChange(this, 1)">+</button>
+          </div>
+          <div class="line-price"><span>$78.00</span><span class="each">$78 / set</span></div>
+          <div class="line-price line-total"><span>$78.00</span></div>
+          <button class="line-x" aria-label="Remove" onclick="removeLine(this)"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button>
+        </div>
+
+        <div class="line">
+          <div class="line-img ph" data-ph=""></div>
+          <div class="line-info">
+            <a class="name" href="product.html">Denso O2 Oxygen Sensor, 4-wire</a>
+            <span class="meta">Universal &mdash; verify wiring</span>
+            <span class="sku">SKU O2-D234-4</span>
+            <span class="stock">In stock · ships in 24h</span>
+          </div>
+          <div class="line-qty">
+            <button onclick="qtyChange(this, -1)">−</button>
+            <input type="number" value="2" data-price="78" oninput="recompute()" />
+            <button onclick="qtyChange(this, 1)">+</button>
+          </div>
+          <div class="line-price"><span>$78.00</span><span class="each">$78 each</span></div>
+          <div class="line-price line-total"><span>$156.00</span></div>
+          <button class="line-x" aria-label="Remove" onclick="removeLine(this)"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button>
+        </div>
+      </div>
+
+      <!-- empty state (hidden until last item removed) -->
+      <div class="empty" id="empty" style="display:none;">
+        <div class="icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 8 H14 L20 42 a4 4 0 0 0 4 3 H50 a4 4 0 0 0 4 -3 L58 16 H18"/><circle cx="24" cy="54" r="3.5"/><circle cx="48" cy="54" r="3.5"/></svg>
+        </div>
+        <h3>Your cart is empty.</h3>
+        <p>Looks like you haven&rsquo;t added any parts yet. Browse the catalog to get started.</p>
+        <a href="contact.html" class="btn btn-primary">Shop parts <span class="arrow"></span></a>
+      </div>
+
+      <div class="cart-actions">
+        <div class="promo">
+          <input type="text" placeholder="Promo code" />
+          <button>Apply</button>
+        </div>
+        <a href="contact.html" class="btn btn-ghost">← Continue shopping</a>
+      </div>
+
+      <!-- trust strip -->
+      <div class="trust-strip">
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8 H16 V18 H2 Z"/><path d="M16 11 H21 L23 14 V18 H16 Z"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/></svg>
+          <div><div class="k">Free shipping over $99</div><div class="v">You qualify · adds $0 to your order</div></div>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 L21 6 V12 C21 17 17 21 12 22 C7 21 3 17 3 12 V6 Z"/><path d="M8 12 L11 15 L16 9" stroke-width="2"/></svg>
+          <div><div class="k">2-year manufacturer warranty</div><div class="v">On all Brembo, Denso, Bosch parts</div></div>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12 L9 18 L21 6"/></svg>
+          <div><div class="k">30-day returns</div><div class="v">Unused parts, full refund</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+    <aside class="summary">
+      <div class="summary-head"><h3>Order summary</h3></div>
+      <div class="summary-body">
+        <div class="sum-row"><span class="k">Subtotal (<span id="qtytotal">4</span> items)</span><span class="v" id="subtotal">$418.00</span></div>
+        <div class="sum-row"><span class="k">Estimated shipping</span><span class="v discount">FREE</span></div>
+        <div class="sum-row"><span class="k">HST (13%)</span><span class="v" id="tax">$54.34</span></div>
+        <div class="sum-row divider total"><span class="k">Order total</span><span class="v" id="total">$472.34 <small>CAD</small></span></div>
+
+        <button class="btn btn-primary btn-lg checkout-btn">Proceed to checkout <span class="arrow"></span></button>
+
+        <div class="summary-note">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="7"/><path d="M8 5 V9 M8 11 V11.5"/></svg>
+          <div><strong>Need to call?</strong> Order over the phone at <a href="tel:+19059990000" style="color: var(--blue); font-weight: 500;">(905) 999-0000</a>. Our parts team is in the warehouse Mon–Sat.</div>
+        </div>
+      </div>
+
+      <!-- shipping estimator -->
+      <div class="ship-est">
+        <h4>Shipping estimate</h4>
+        <div class="row">
+          <input type="text" placeholder="Postal code (e.g. L6W 3N3)" maxlength="7" />
+          <button>Check</button>
+        </div>
+      </div>
+
+      <div class="pay-methods">
+        <span class="pay-tag">VISA</span>
+        <span class="pay-tag">MASTERCARD</span>
+        <span class="pay-tag">AMEX</span>
+        <span class="pay-tag">DEBIT</span>
+        <span class="pay-tag">APPLE PAY</span>
+        <span class="pay-tag">INTERAC</span>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- ==================== ALSO ==================== -->
+<section class="also-section">
+  <div class="container">
+    <div class="section-head" style="margin-bottom: 32px;">
+      <div>
+        <div class="section-num mono">You may also need</div>
+        <h2 class="section-title display" style="font-size: clamp(28px, 3vw, 40px);">Round out the order.</h2>
+      </div>
+      <p class="section-lede">Customers who bought these rotors usually grab one of these too.</p>
+    </div>
+    <div class="also-grid">
+      <a class="pcard" href="product.html">
+        <div class="pcard-img ph" data-ph="[ brake fluid ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">BF-DOT4-1L</span>
+          <span class="pcard-name">Brembo DOT 4 Brake Fluid, 1L</span>
+          <span class="pcard-fits">Universal</span>
+          <div class="pcard-foot"><span class="pcard-price">$18.00</span><span class="pcard-stock">In stock</span></div>
+        </div>
+      </a>
+      <a class="pcard" href="product.html">
+        <div class="pcard-img ph" data-ph="[ caliper grease ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">CG-PERM-3</span>
+          <span class="pcard-name">Caliper Slide Grease, 3oz</span>
+          <span class="pcard-fits">Universal</span>
+          <div class="pcard-foot"><span class="pcard-price">$8.50</span><span class="pcard-stock">In stock</span></div>
+        </div>
+      </a>
+      <a class="pcard" href="product.html">
+        <div class="pcard-img ph" data-ph="[ brake hardware ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">BH-CIV-FR</span>
+          <span class="pcard-name">Brake Hardware Kit, Front</span>
+          <span class="pcard-fits">Honda Civic 2016–2021</span>
+          <div class="pcard-foot"><span class="pcard-price">$14.00</span><span class="pcard-stock">In stock</span></div>
+        </div>
+      </a>
+      <a class="pcard" href="product.html">
+        <div class="pcard-img ph" data-ph="[ rotor cleaner ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">CRC-BRK-14</span>
+          <span class="pcard-name">CRC Brake Parts Cleaner, 14oz</span>
+          <span class="pcard-fits">Universal</span>
+          <div class="pcard-foot"><span class="pcard-price">$11.00</span><span class="pcard-stock">In stock</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8 L12 4 L20 8 L20 16 L12 20 L4 16 Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span>
+          <span class="logo-text"><span class="l1">FINE AUTO PARTS</span><span class="l2">EST. BRAMPTON ON</span></span>
+        </a>
+        <p class="foot-blurb">Brampton&rsquo;s no-nonsense auto parts source since 2011. Body, engine, brakes and everything in between — shipped Canada-wide.</p>
+      </div>
+      <div>
+        <div class="foot-title">Services</div>
+        <div class="foot-list">
+          <a href="index.html#services">Brakes &amp; rotors</a>
+          <a href="index.html#services">Oil change</a>
+          <a href="index.html#services">4-wheel alignment</a>
+          <a href="index.html#services">Suspension</a>
+          <a href="index.html#services">Diagnostics</a>
+          <a href="contact.html">Book a service</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-title">Company</div>
+        <div class="foot-list">
+          <a href="about.html">About us</a><a href="contact.html">Contact</a><a href="contact.html#hours">Hours &amp; location</a><a href="#">Careers</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-title">Visit</div>
+        <div class="foot-list" style="color: rgba(255,255,255,0.85); font-size: 14px;">
+          <span>246 Rutherford Rd S #9<br>Brampton, ON&nbsp; L6W 3N3</span>
+          <a href="tel:+19059990000">(905) 999-0000</a>
+          <a href="mailto:parts@fineautoparts.ca">parts@fineautoparts.ca</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <div>© 2026 Fine Auto Parts Inc. &nbsp;·&nbsp; Brampton, Ontario, Canada</div>
+      <div style="display:flex; gap:24px;"><a href="#">Privacy</a><a href="#">Returns &amp; warranty</a><a href="#">Shipping</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+  function qtyChange(btn, delta) {
+    const input = btn.parentElement.querySelector('input');
+    const v = Math.max(1, Math.min(99, parseInt(input.value || '1', 10) + delta));
+    input.value = v;
+    recompute();
+  }
+
+  function removeLine(btn) {
+    const line = btn.closest('.line');
+    line.style.transition = 'opacity 0.3s, transform 0.3s, max-height 0.4s';
+    line.style.opacity = '0';
+    line.style.transform = 'translateX(20px)';
+    line.style.maxHeight = '0';
+    line.style.overflow = 'hidden';
+    setTimeout(() => {
+      line.remove();
+      recompute();
+      checkEmpty();
+    }, 350);
+  }
+
+  function checkEmpty() {
+    const lines = document.querySelectorAll('.line');
+    if (lines.length === 0) {
+      document.querySelector('.lines-head').style.display = 'none';
+      document.querySelector('.cart-actions').style.display = 'none';
+      document.querySelector('.trust-strip').style.display = 'none';
+      document.querySelector('.lines-wrap').style.border = 'none';
+      document.getElementById('empty').style.display = 'block';
+      // also fade summary
+      document.querySelector('.summary').style.opacity = '0.5';
+      document.querySelector('.summary').style.pointerEvents = 'none';
+    }
+  }
+
+  function recompute() {
+    let subtotal = 0, qtyCount = 0;
+    document.querySelectorAll('.line').forEach(line => {
+      const inp = line.querySelector('input');
+      const qty = parseInt(inp.value || '1', 10);
+      const price = parseFloat(inp.dataset.price);
+      const lineTotal = qty * price;
+      line.querySelector('.line-total span').textContent = '$' + lineTotal.toFixed(2);
+      subtotal += lineTotal;
+      qtyCount += qty;
+    });
+    const tax = subtotal * 0.13;
+    const total = subtotal + tax;
+    document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+    document.getElementById('tax').textContent = '$' + tax.toFixed(2);
+    document.getElementById('total').innerHTML = '$' + total.toFixed(2) + ' <small>CAD</small>';
+    document.getElementById('qtytotal').textContent = qtyCount;
+    document.getElementById('itemcount').textContent = qtyCount + (qtyCount === 1 ? ' item' : ' items');
+  }
+  recompute();
+</script>
+</body>
+</html>

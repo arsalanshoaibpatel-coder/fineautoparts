@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brembo Front Brake Rotor Set — Fine Auto Parts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .pdp {
+    padding: 16px 0 64px;
+  }
+  /* Fill nested placeholder fills inside sized gallery containers */
+  .gallery-main .ph,
+  .thumbs button .ph { position: absolute; inset: 0; }
+  .pdp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+
+  /* gallery */
+  .gallery {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 14px;
+    position: sticky; top: 92px;
+  }
+  .thumbs { display: flex; flex-direction: column; gap: 10px; }
+  .thumbs button {
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    position: relative; overflow: hidden;
+    padding: 0; background: var(--off);
+    transition: border-color var(--t-fast);
+  }
+  .thumbs button.active { border-color: var(--ink); }
+  .thumbs button:hover { border-color: var(--ink); }
+  .thumbs button .ph::after { display: none; }
+  .gallery-main {
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    position: relative; overflow: hidden;
+    cursor: zoom-in;
+  }
+  .gallery-main .ph::after { font-size: 11px; }
+  .gallery-main .badge {
+    position: absolute; top: 18px; left: 18px; z-index: 3;
+    background: var(--blue); color: var(--paper);
+    padding: 6px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+  }
+  .gallery-counter {
+    position: absolute; bottom: 18px; right: 18px; z-index: 3;
+    background: rgba(10,10,11,0.7); color: var(--paper);
+    padding: 6px 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* info column */
+  .info-brand {
+    color: var(--blue); font-weight: 600;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .info-brand::before { content: ''; width: 22px; height: 1px; background: var(--blue); }
+  .info-h1 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: clamp(28px, 3.5vw, 44px); line-height: 1.05; letter-spacing: -0.018em;
+    margin-bottom: 18px;
+  }
+  .info-meta-row {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    margin-bottom: 28px; padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+    color: var(--steel); font-size: 13px;
+  }
+  .info-meta-row .sku { font-family: 'JetBrains Mono', monospace; }
+  .info-meta-row .sep { width: 1px; height: 14px; background: var(--line); }
+  .rating { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+  .rating .stars { color: var(--blue); letter-spacing: 1px; font-size: 14px; }
+  .rating .n { color: var(--steel); font-size: 13px; }
+
+  .price-row {
+    display: flex; align-items: end; gap: 18px;
+    margin-bottom: 28px;
+  }
+  .price-main {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(36px, 4vw, 52px); letter-spacing: -0.02em; line-height: 1;
+  }
+  .price-was {
+    color: var(--steel); text-decoration: line-through; font-size: 18px; padding-bottom: 6px;
+  }
+  .price-save {
+    background: var(--blue); color: var(--paper);
+    padding: 4px 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; font-weight: 600;
+    align-self: center;
+  }
+
+  .stock-line {
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    margin-bottom: 32px;
+    font-size: 14px;
+  }
+  .stock-line .item { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+  .stock-line .item .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .stock-line .item.muted { color: var(--steel); }
+  .stock-line .item.muted .dot { background: var(--steel-2); }
+
+  /* fitment card */
+  .fitment {
+    background: var(--off);
+    border: 1px solid var(--line);
+    padding: 20px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .fitment .left { display: flex; align-items: center; gap: 14px; }
+  .fitment .check-icon {
+    width: 34px; height: 34px; flex-shrink: 0;
+    background: var(--green); color: var(--paper);
+    display: grid; place-items: center;
+    border-radius: 50%;
+  }
+  .fitment .k { color: var(--steel); font-size: 12px; }
+  .fitment .v { font-weight: 600; color: var(--ink); }
+  .fitment a { font-size: 13px; color: var(--blue); font-weight: 500; }
+  .fitment a:hover { text-decoration: underline; }
+
+  /* qty + cta */
+  .buy-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .qty {
+    display: flex; align-items: center;
+    border: 1px solid var(--line-2);
+  }
+  .qty button {
+    width: 48px; height: 56px;
+    display: grid; place-items: center;
+    color: var(--ink);
+    transition: background var(--t-fast);
+  }
+  .qty button:hover { background: var(--off); }
+  .qty input {
+    width: 56px; height: 56px;
+    text-align: center;
+    border: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px;
+    outline: none; -moz-appearance: textfield;
+  }
+  .qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .buy-row .btn { width: 100%; }
+
+  .secondary-row { display: flex; gap: 12px; margin-bottom: 32px; }
+  .secondary-row .btn { flex: 1; }
+
+  /* perks */
+  .perks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0;
+    margin-bottom: 32px;
+  }
+  .perk {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 16px;
+    border-right: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .perk:last-child { border-right: 0; padding-right: 0; }
+  .perk:first-child { padding-left: 0; }
+  .perk svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--ink); }
+  .perk .k { color: var(--ink); font-weight: 600; }
+  .perk .v { color: var(--steel); font-size: 12px; }
+
+  /* tabs */
+  .tabs-bar {
+    display: flex; gap: 0; border-bottom: 1px solid var(--line);
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 16px 0;
+    margin-right: 32px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: 15px; color: var(--steel);
+    position: relative; cursor: pointer;
+    background: none; border: 0;
+  }
+  .tab.active { color: var(--ink); }
+  .tab.active::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
+    height: 2px; background: var(--ink);
+  }
+  .tab .n {
+    background: var(--off); color: var(--steel);
+    margin-left: 8px; padding: 2px 7px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* description */
+  .desc-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr;
+    gap: 64px;
+  }
+  .desc p { color: var(--steel); margin-bottom: 18px; line-height: 1.65; font-size: 15px; }
+  .desc p strong { color: var(--ink); }
+  .desc-checklist { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .desc-checklist li {
+    display: flex; gap: 12px; align-items: flex-start;
+    font-size: 14px; color: var(--ink);
+  }
+  .desc-checklist li::before {
+    content: ''; width: 18px; height: 18px; flex-shrink: 0;
+    background: var(--blue); color: var(--paper);
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8 L7 12 L13 4' fill='none' stroke='white' stroke-width='2.4'/></svg>") center/14px no-repeat;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8 L7 12 L13 4' fill='none' stroke='white' stroke-width='2.4'/></svg>") center/14px no-repeat;
+    margin-top: 2px;
+  }
+
+  /* specs table */
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .spec-table td {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .spec-table td:first-child {
+    color: var(--steel);
+    width: 40%;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .spec-table td:last-child {
+    color: var(--ink); font-weight: 500;
+  }
+
+  /* fitment table */
+  .fit-table {
+    width: 100%; border-collapse: collapse;
+  }
+  .fit-table thead th {
+    text-align: left;
+    padding: 14px 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+    color: var(--steel); text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+    background: var(--off);
+  }
+  .fit-table tbody td {
+    padding: 16px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .fit-table tbody tr:hover { background: var(--off); }
+
+  /* reviews */
+  .reviews-head {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 64px;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .review-score {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 64px; line-height: 1; letter-spacing: -0.02em;
+  }
+  .review-score .of { color: var(--steel); font-size: 18px; font-weight: 500; }
+  .review-meta { color: var(--steel); margin-top: 10px; font-size: 13px; }
+  .review-bars { display: flex; flex-direction: column; gap: 8px; }
+  .review-bar { display: grid; grid-template-columns: 56px 1fr 36px; gap: 12px; align-items: center; font-size: 13px; }
+  .review-bar .bar-track { height: 6px; background: var(--off-2); position: relative; }
+  .review-bar .bar-fill { position: absolute; top: 0; left: 0; bottom: 0; background: var(--blue); }
+  .review-bar .n { color: var(--steel); text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+  .review-list { display: flex; flex-direction: column; gap: 28px; }
+  .review {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .review:last-child { border-bottom: 0; }
+  .review-top { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+  .review-by { display: flex; align-items: center; gap: 10px; }
+  .review-by .av {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--ink); color: var(--paper);
+    display: grid; place-items: center;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px;
+  }
+  .review-by .name { font-weight: 600; font-size: 14px; }
+  .review-by .date { color: var(--steel); font-size: 12px; }
+  .review .stars { color: var(--blue); font-size: 13px; letter-spacing: 1px; }
+  .review h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; margin: 6px 0 6px; }
+  .review p { color: var(--steel); font-size: 14px; line-height: 1.55; }
+  .review .vbadge {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--green); font-size: 11px;
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: 10px;
+  }
+
+  /* related */
+  .related-section { padding: 80px 0; border-top: 1px solid var(--line); margin-top: 64px; }
+  .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  @media (max-width: 1024px) {
+    .pdp-grid { grid-template-columns: 1fr; gap: 32px; }
+    .gallery { position: static; grid-template-columns: 1fr; }
+    .thumbs { flex-direction: row; order: 2; }
+    .thumbs button { width: 72px; }
+    .desc-grid { grid-template-columns: 1fr; gap: 28px; }
+    .reviews-head { grid-template-columns: 1fr; gap: 24px; }
+    .perks { grid-template-columns: 1fr; gap: 16px; padding: 16px 0; }
+    .perk { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .perk:last-child { border-bottom: 0; padding-bottom: 0; }
+    .related-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .gallery-main { aspect-ratio: 4/3; }
+    .tab { margin-right: 18px; font-size: 14px; padding: 12px 0; }
+    .secondary-row { flex-direction: column; }
+    .related-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8 L12 4 L20 8 L20 16 L12 20 L4 16 Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span>
+      <span class="logo-text"><span class="l1">FINE AUTO PARTS</span><span class="l2">EST. BRAMPTON ON</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html"   class="nav-link" data-path="index.html">Home</a>
+      <a href="shop.html" class="nav-link" data-path="shop.html">Shop<span class="soon-badge">Soon</span></a>
+      <a href="about.html"   class="nav-link" data-path="about.html">About</a>
+      <a href="contact.html" class="nav-link" data-path="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="nav-burger" aria-label="Menu"><svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="2"><line x1="0" y1="2" x2="18" y2="2"/><line x1="0" y1="12" x2="18" y2="12"/></svg></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-drawer">
+  <a href="index.html">Home</a><a href="shop.html">Shop<span class="soon-badge">Soon</span></a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  <div class="drawer-foot">246 Rutherford Rd S #9, Brampton, ON · (905) 999-0000</div>
+</div>
+
+<!-- ==================== CRUMBS ==================== -->
+<div class="container">
+  <div class="crumbs">
+    <a href="index.html">Home</a><span class="sep">/</span>
+    <span class="sep">/</span>
+    <a href="contact.html">Brakes</a><span class="sep">/</span>
+    <span class="current">Brembo Front Brake Rotor Set</span>
+  </div>
+</div>
+
+<!-- ==================== PDP ==================== -->
+<main class="container pdp">
+  <div class="pdp-grid">
+
+    <!-- GALLERY -->
+    <div class="gallery">
+      <div class="thumbs">
+        <button class="active" aria-label="Image 1"><div class="ph" data-ph=""></div></button>
+        <button aria-label="Image 2"><div class="ph" data-ph=""></div></button>
+        <button aria-label="Image 3"><div class="ph" data-ph=""></div></button>
+        <button aria-label="Image 4"><div class="ph ph--light" data-ph=""></div></button>
+        <button aria-label="Image 5"><div class="ph" data-ph=""></div></button>
+      </div>
+      <div class="gallery-main">
+        <span class="badge">In stock</span>
+        <div class="ph" data-ph="[ brembo rotor · primary product shot ]"></div>
+        <div class="gallery-counter">01 / 05</div>
+      </div>
+    </div>
+
+    <!-- INFO -->
+    <div>
+      <div class="info-brand mono">BREMBO · OEM Quality</div>
+      <h1 class="info-h1">Brembo Front Brake Rotor Set — Vented, 282mm</h1>
+
+      <div class="info-meta-row">
+        <span class="sku">SKU&nbsp; 09.A532.10</span>
+        <span class="sep"></span>
+        <span class="rating">
+          <span class="stars">★★★★★</span>
+          <span class="n">4.8 · 142 reviews</span>
+        </span>
+        <span class="sep"></span>
+        <span>Mfr. part #: A532.10</span>
+      </div>
+
+      <div class="price-row">
+        <div class="price-main">$184<span style="font-size:0.5em; color:var(--steel)">.00</span></div>
+        <div class="price-was">$216.00</div>
+        <span class="price-save">Save 15%</span>
+      </div>
+
+      <div class="stock-line">
+        <span class="item"><span class="dot"></span> <strong>In stock</strong> &nbsp;·&nbsp; 47 units in Brampton warehouse</span>
+        <span class="item muted"><span class="dot" style="background: var(--blue);"></span> Order in next <strong style="color: var(--ink);">3h 12m</strong> for same-day ship</span>
+      </div>
+
+      <!-- fitment card -->
+      <div class="fitment">
+        <div class="left">
+          <span class="check-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8 L7 12 L13 4"/></svg></span>
+          <div>
+            <div class="k mono">Fits your vehicle</div>
+            <div class="v">2018 Honda Civic LX · Sedan, 2.0L</div>
+          </div>
+        </div>
+        <a href="#">Change vehicle →</a>
+      </div>
+
+      <!-- buy row -->
+      <div class="buy-row">
+        <div class="qty">
+          <button aria-label="Decrease quantity" onclick="adjustQty(-1)"><svg width="14" height="2"><rect width="14" height="2" fill="currentColor"/></svg></button>
+          <input type="number" id="qty" value="1" min="1" max="99" />
+          <button aria-label="Increase quantity" onclick="adjustQty(1)"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="6" width="2" height="14" fill="currentColor"/><rect y="6" width="14" height="2" fill="currentColor"/></svg></button>
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="addToCart()">Add to cart &nbsp;·&nbsp; <span id="totalprice">$184.00</span></button>
+      </div>
+      <div class="secondary-row">
+        <button class="btn btn-ghost">Save for later</button>
+        <button class="btn btn-ghost">Check store stock</button>
+      </div>
+
+      <!-- perks -->
+      <div class="perks">
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8 H16 V18 H2 Z"/><path d="M16 11 H21 L23 14 V18 H16 Z"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/></svg>
+          <div><div class="k">Free shipping</div><div class="v">On orders $99+</div></div>
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 L21 6 V12 C21 17 17 21 12 22 C7 21 3 17 3 12 V6 Z"/><path d="M8 12 L11 15 L16 9" stroke-width="2"/></svg>
+          <div><div class="k">2-year warranty</div><div class="v">Brembo manufacturer</div></div>
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12 L9 18 L21 6"/></svg>
+          <div><div class="k">30-day returns</div><div class="v">Unused parts only</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TABS ==================== -->
+  <section style="padding-top: 80px;">
+    <div class="tabs-bar">
+      <button class="tab active" data-tab="desc">Description</button>
+      <button class="tab" data-tab="specs">Specifications</button>
+      <button class="tab" data-tab="fitment">Fitment <span class="n">14</span></button>
+      <button class="tab" data-tab="reviews">Reviews <span class="n">142</span></button>
+      <button class="tab" data-tab="shipping">Shipping &amp; returns</button>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="tab-panel active" id="tab-desc">
+      <div class="desc-grid desc">
+        <div>
+          <p><strong>OE-replacement front brake rotors from Brembo</strong> — the same supplier OEMs use on the assembly line. Vented design dissipates heat under hard braking; precision-machined surface ensures consistent pad contact and minimal vibration.</p>
+          <p>Sold as a pair (left + right). Direct fit replacement &mdash; no modifications required. Pads sold separately; we recommend pairing with Brembo NAO or low-metallic compound pads (in stock, see related).</p>
+          <p>Each rotor is mill-balanced, coated to prevent corrosion in transit, and individually inspected before it leaves our Brampton warehouse.</p>
+        </div>
+        <ul class="desc-checklist">
+          <li>OEM-equivalent quality, sourced from Brembo direct</li>
+          <li>Vented design — 26mm thickness, improved heat dissipation</li>
+          <li>Mill-balanced, anti-corrosion coated</li>
+          <li>Direct fit — no modifications required</li>
+          <li>2-year Brembo manufacturer warranty</li>
+          <li>Ships in 24h from Brampton, ON</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SPECS -->
+    <div class="tab-panel" id="tab-specs">
+      <div class="desc-grid">
+        <table class="spec-table">
+          <tr><td>Manufacturer</td><td>Brembo</td></tr>
+          <tr><td>Manufacturer part #</td><td>A532.10</td></tr>
+          <tr><td>Position</td><td>Front (sold as pair)</td></tr>
+          <tr><td>Outer diameter</td><td>282 mm</td></tr>
+          <tr><td>Thickness</td><td>26 mm</td></tr>
+          <tr><td>Min. thickness</td><td>24 mm</td></tr>
+          <tr><td>Bolt pattern</td><td>5 x 114.3 mm</td></tr>
+          <tr><td>Center bore</td><td>64 mm</td></tr>
+          <tr><td>Type</td><td>Vented</td></tr>
+          <tr><td>Surface</td><td>Smooth, anti-corrosion coated</td></tr>
+        </table>
+        <table class="spec-table">
+          <tr><td>Pad contact</td><td>Compatible with NAO / low-met / ceramic</td></tr>
+          <tr><td>Sold as</td><td>Pair (Left + Right)</td></tr>
+          <tr><td>Weight (each)</td><td>6.4 kg</td></tr>
+          <tr><td>Country of origin</td><td>Italy</td></tr>
+          <tr><td>Warranty</td><td>2 years manufacturer</td></tr>
+          <tr><td>Box dimensions</td><td>34 × 34 × 18 cm</td></tr>
+          <tr><td>Box weight</td><td>13.6 kg</td></tr>
+          <tr><td>UPC</td><td>8 020584 087512</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- FITMENT -->
+    <div class="tab-panel" id="tab-fitment">
+      <p style="color: var(--steel); margin-bottom: 24px; max-width: 600px;">This part has been verified for the following 14 vehicles. Don&rsquo;t see your model? <a href="contact.html" style="color: var(--blue);">Ask us</a> &mdash; we&rsquo;ll confirm fit in under one business day.</p>
+      <table class="fit-table">
+        <thead><tr><th>Make</th><th>Model</th><th>Trim</th><th>Years</th><th>Engine</th></tr></thead>
+        <tbody>
+          <tr><td>Honda</td><td>Civic</td><td>LX, EX, Sport</td><td>2016 – 2021</td><td>2.0L / 1.5L Turbo</td></tr>
+          <tr><td>Honda</td><td>Civic Si</td><td>Sedan, Coupe</td><td>2017 – 2020</td><td>1.5L Turbo</td></tr>
+          <tr><td>Honda</td><td>HR-V</td><td>All trims</td><td>2016 – 2022</td><td>1.8L</td></tr>
+          <tr><td>Acura</td><td>ILX</td><td>Base, Premium</td><td>2016 – 2022</td><td>2.4L</td></tr>
+          <tr><td>Honda</td><td>Insight</td><td>LX, EX, Touring</td><td>2019 – 2022</td><td>1.5L Hybrid</td></tr>
+          <tr><td>Honda</td><td>CR-V</td><td>LX</td><td>2017 – 2019</td><td>2.4L</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="tab-panel" id="tab-reviews">
+      <div class="reviews-head">
+        <div>
+          <div class="review-score">4.8<span class="of">/5</span></div>
+          <div class="rating" style="margin-top: 10px;"><span class="stars">★★★★★</span></div>
+          <div class="review-meta">Based on 142 verified buyer reviews</div>
+          <button class="btn btn-dark" style="margin-top: 24px;">Write a review</button>
+        </div>
+        <div class="review-bars">
+          <div class="review-bar"><span>5 ★</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span class="n">116</span></div>
+          <div class="review-bar"><span>4 ★</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div><span class="n">19</span></div>
+          <div class="review-bar"><span>3 ★</span><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><span class="n">4</span></div>
+          <div class="review-bar"><span>2 ★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="n">2</span></div>
+          <div class="review-bar"><span>1 ★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="n">1</span></div>
+        </div>
+      </div>
+
+      <div class="review-list">
+        <div class="review">
+          <div class="review-top">
+            <div class="review-by"><span class="av">DK</span><div><div class="name">Darren K.</div><div class="date">3 weeks ago · 2018 Civic LX</div></div></div>
+            <span class="stars">★★★★★</span>
+          </div>
+          <h4>Exactly what the OEM rotor looked like.</h4>
+          <p>Installed on my 2018 Civic. Bolt pattern, OD, and thickness were spot on — bedded them in over 200km with new Brembo pads and the pedal feel is firmer than the factory setup. Shipping from Brampton arrived next morning.</p>
+          <span class="vbadge">✓ Verified purchase</span>
+        </div>
+        <div class="review">
+          <div class="review-top">
+            <div class="review-by"><span class="av">MR</span><div><div class="name">Marcus R. — Shop owner</div><div class="date">1 month ago · Bulk order</div></div></div>
+            <span class="stars">★★★★★</span>
+          </div>
+          <h4>Our go-to for Civic/HR-V brake jobs.</h4>
+          <p>I&rsquo;ve installed 30+ pairs across customer cars over the last six months. Zero comebacks, zero warping. Fine Auto Parts also honored a warranty claim on one warped set with no hassle.</p>
+          <span class="vbadge">✓ Verified purchase</span>
+        </div>
+        <div class="review">
+          <div class="review-top">
+            <div class="review-by"><span class="av">JT</span><div><div class="name">Jenny T.</div><div class="date">2 months ago · 2019 Insight Touring</div></div></div>
+            <span class="stars">★★★★☆</span>
+          </div>
+          <h4>Great rotors, would have liked a torque sheet in the box.</h4>
+          <p>Quality of the rotor is great, surface finish is excellent. Only knock is the box didn&rsquo;t include the torque spec sheet that usually comes with Brembo from the dealer. Easy enough to look up online.</p>
+          <span class="vbadge">✓ Verified purchase</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHIPPING -->
+    <div class="tab-panel" id="tab-shipping">
+      <div class="desc-grid">
+        <div class="desc">
+          <p><strong>Ships from Brampton, ON.</strong> In-stock orders placed before 2:00 PM Eastern ship same day. Standard ground arrives in 1&ndash;5 business days across Canada via Canada Post / Purolator.</p>
+          <p><strong>Local pickup</strong> available at 246 Rutherford Rd S #9, Brampton — usually ready within 1 hour during business hours.</p>
+          <p><strong>Returns</strong> accepted within 30 days of delivery for unused, uninstalled parts in original packaging. Buyer pays return shipping unless the part shipped is defective or incorrect.</p>
+        </div>
+        <table class="spec-table">
+          <tr><td>Standard ground</td><td>$0 on orders $99+ &nbsp; · &nbsp; $14.95 otherwise</td></tr>
+          <tr><td>Expedited (2-day)</td><td>$24.95</td></tr>
+          <tr><td>Local pickup</td><td>Free, ready in 1h</td></tr>
+          <tr><td>Returns window</td><td>30 days from delivery</td></tr>
+          <tr><td>Warranty claim</td><td>2 years Brembo, prepaid label</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== RELATED ==================== -->
+<section class="related-section">
+  <div class="container">
+    <div class="section-head" style="margin-bottom: 32px;">
+      <div>
+        <div class="section-num mono">Often bought together</div>
+        <h2 class="section-title display" style="font-size: clamp(28px, 3vw, 40px);">Complete the job.</h2>
+      </div>
+    </div>
+    <div class="related-grid">
+      <a class="pcard" href="product.html">
+        <span class="pcard-tag blue">Pairs with</span>
+        <div class="pcard-img ph" data-ph="[ brake pads ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">P 28 074</span>
+          <span class="pcard-name">Brembo NAO Brake Pad Set, Front</span>
+          <span class="pcard-fits">Honda Civic 2016–2021</span>
+          <div class="pcard-foot"><span class="pcard-price">$78.00</span><span class="pcard-stock">In stock</span></div>
+        </div>
+      </a>
+      <a class="pcard" href="product.html">
+        <div class="pcard-img ph" data-ph="[ brake fluid ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">BF-DOT4-1L</span>
+          <span class="pcard-name">Brembo DOT 4 Brake Fluid, 1L</span>
+          <span class="pcard-fits">Universal</span>
+          <div class="pcard-foot"><span class="pcard-price">$18.00</span><span class="pcard-stock">In stock</span></div>
+        </div>
+      </a>
+      <a class="pcard" href="product.html">
+        <div class="pcard-img ph" data-ph="[ caliper paint ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">CP-BLU-RED</span>
+          <span class="pcard-name">G2 Caliper Paint Kit, Red</span>
+          <span class="pcard-fits">Universal</span>
+          <div class="pcard-foot"><span class="pcard-price">$42.00</span><span class="pcard-stock">In stock</span></div>
+        </div>
+      </a>
+      <a class="pcard" href="product.html">
+        <div class="pcard-img ph" data-ph="[ rotor + pad kit ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">KIT-BR-CIV-F</span>
+          <span class="pcard-name">Front Brake Kit — Rotors + Pads</span>
+          <span class="pcard-fits">Honda Civic 2016–2021</span>
+          <div class="pcard-foot"><span class="pcard-price">$248.00</span><span class="pcard-stock">In stock</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8 L12 4 L20 8 L20 16 L12 20 L4 16 Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span>
+          <span class="logo-text"><span class="l1">FINE AUTO PARTS</span><span class="l2">EST. BRAMPTON ON</span></span>
+        </a>
+        <p class="foot-blurb">Brampton&rsquo;s no-nonsense auto parts source since 2011. Body, engine, brakes and everything in between — shipped Canada-wide.</p>
+      </div>
+      <div>
+        <div class="foot-title">Services</div>
+        <div class="foot-list">
+          <a href="index.html#services">Brakes &amp; rotors</a>
+          <a href="index.html#services">Oil change</a>
+          <a href="index.html#services">4-wheel alignment</a>
+          <a href="index.html#services">Suspension</a>
+          <a href="index.html#services">Diagnostics</a>
+          <a href="contact.html">Book a service</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-title">Company</div>
+        <div class="foot-list">
+          <a href="about.html">About us</a><a href="contact.html">Contact</a><a href="contact.html#hours">Hours &amp; location</a><a href="#">Careers</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-title">Visit</div>
+        <div class="foot-list" style="color: rgba(255,255,255,0.85); font-size: 14px;">
+          <span>246 Rutherford Rd S #9<br>Brampton, ON&nbsp; L6W 3N3</span>
+          <a href="tel:+19059990000">(905) 999-0000</a>
+          <a href="mailto:parts@fineautoparts.ca">parts@fineautoparts.ca</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <div>© 2026 Fine Auto Parts Inc. &nbsp;·&nbsp; Brampton, Ontario, Canada</div>
+      <div style="display:flex; gap:24px;"><a href="#">Privacy</a><a href="#">Returns &amp; warranty</a><a href="#">Shipping</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+  // Tabs
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.tab;
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+    });
+  });
+
+  // Gallery thumbnails
+  document.querySelectorAll('.thumbs button').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.thumbs button').forEach(b => b.classList.toggle('active', b === t));
+    });
+  });
+
+  // Quantity
+  const PRICE = 184.00;
+  function adjustQty(delta) {
+    const inp = document.getElementById('qty');
+    let v = Math.max(1, Math.min(99, parseInt(inp.value || '1', 10) + delta));
+    inp.value = v;
+    updateTotal();
+  }
+  function updateTotal() {
+    const q = Math.max(1, parseInt(document.getElementById('qty').value || '1', 10));
+    document.getElementById('totalprice').textContent = '$' + (q * PRICE).toFixed(2);
+  }
+  document.getElementById('qty').addEventListener('input', updateTotal);
+
+  // Add to cart
+  function addToCart() {
+    const qty = Math.max(1, parseInt(document.getElementById('qty').value || '1', 10));
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('fap_cart') || '[]'); } catch (e) {}
+    const sku = '09.A532.10';
+    const existing = cart.find(x => x.sku === sku);
+    if (existing) existing.qty += qty;
+    else cart.push({ sku, name: 'Brembo Front Brake Rotor Set', fits: 'Honda Civic 2016–2021', price: PRICE, qty, img: 'rotor' });
+    localStorage.setItem('fap_cart', JSON.stringify(cart));
+    if (window.fapSyncCart) window.fapSyncCart();
+    // little visual feedback
+    const btn = event.currentTarget;
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓ Added to cart';
+    btn.style.background = 'var(--green)';
+    setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1400);
+  }
+  window.adjustQty = adjustQty;
+  window.addToCart = addToCart;
+</script>
+</body>
+</html>

@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fine Auto Parts — Quality Auto Parts, Delivered Across Canada</title>
+<meta name="description" content="Bumpers, fenders, engines, brakes and more. Sourced directly, shipped from Brampton, Ontario across Canada." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    padding: clamp(48px, 6vw, 96px) 0 0;
+    overflow: hidden;
+    background: var(--cream);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 64px);
+    align-items: end;
+    min-height: 78vh;
+  }
+  .hero-eyebrow { color: var(--blue); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+  .hero-eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--blue); }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: var(--fs-hero); line-height: 0.92; letter-spacing: -0.028em;
+    margin-bottom: 32px;
+  }
+  .hero h1 .blue { color: var(--blue); }
+  .hero h1 .italic { font-style: italic; font-weight: 500; }
+  .hero-sub {
+    font-size: var(--fs-md);
+    color: var(--steel);
+    max-width: 480px;
+    margin-bottom: 40px;
+    line-height: 1.5;
+  }
+  .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 64px; }
+  .hero-cta-row .meta { font-size: 12px; color: var(--steel); padding-left: 12px; }
+  .hero-cta-row .meta strong { color: var(--ink); font-family: 'Space Grotesk', sans-serif; }
+
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    margin-bottom: 0;
+  }
+  .hero-visual .ph {
+    position: absolute; inset: 0;
+  }
+  .hero-visual-tag {
+    position: absolute; bottom: -1px; left: -1px; right: 30%;
+    background: var(--paper);
+    padding: 20px 22px 18px 22px;
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    z-index: 3;
+  }
+  .hero-visual-tag .k { color: var(--steel); margin-bottom: 6px; }
+  .hero-visual-tag .v { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.01em; }
+  .hero-visual-tag .v small { color: var(--steel); font-weight: 400; font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+
+  /* metrics strip */
+  .hero-strip {
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
+    padding: 32px 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+  }
+  .hero-strip .num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 2.5vw, 40px); letter-spacing: -0.02em; }
+  .hero-strip .num .accent { color: var(--blue); }
+  .hero-strip .lbl { color: var(--steel); margin-top: 4px; }
+  .hero-strip > div { padding-right: 16px; border-right: 1px solid var(--line); }
+  .hero-strip > div:last-child { border-right: 0; }
+
+  /* hero entrance */
+  .hero .a { opacity: 0; transform: translateY(20px); transition: opacity var(--t-slow), transform var(--t-slow); }
+  .hero.loaded .a { opacity: 1; transform: none; }
+  .hero.loaded .a1 { transition-delay: 0.10s; }
+  .hero.loaded .a2 { transition-delay: 0.22s; }
+  .hero.loaded .a3 { transition-delay: 0.36s; }
+  .hero.loaded .a4 { transition-delay: 0.50s; }
+  .hero.loaded .a5 { transition-delay: 0.64s; }
+  .hero.loaded .a6 { transition-delay: 0.78s; }
+  .hero-visual { opacity: 0; transform: translate(20px, 0); transition: opacity var(--t-slow), transform var(--t-slow); transition-delay: 0.15s; }
+  .hero.loaded .hero-visual { opacity: 1; transform: none; }
+
+  /* ===== Marquee under hero ===== */
+  .marquee {
+    background: var(--ink);
+    color: var(--paper);
+    overflow: hidden;
+    padding: 22px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .marquee-track {
+    display: flex; gap: 56px;
+    white-space: nowrap;
+    animation: marquee 50s linear infinite;
+    width: max-content;
+  }
+  .marquee span {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 15px;
+    color: var(--paper);
+    display: flex; align-items: center; gap: 16px;
+    letter-spacing: -0.01em;
+  }
+  .marquee span::after {
+    content: ''; width: 6px; height: 6px; background: var(--blue); border-radius: 50%;
+    flex: 0 0 6px;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ===== CATEGORIES ===== */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: 460px 240px;
+    gap: 14px;
+  }
+  .cat-card {
+    position: relative; overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+    display: block;
+    isolation: isolate;
+  }
+  .cat-card .ph {
+    position: absolute; inset: 0;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cat-card:hover .ph { transform: scale(1.05); }
+  .cat-card.tall { grid-row: 1 / span 2; }
+  .cat-card .veil {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(10,10,11,0.85) 100%);
+    z-index: 2; pointer-events: none;
+  }
+  .cat-card .body {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 28px;
+    display: flex; align-items: end; justify-content: space-between;
+    gap: 16px; z-index: 3;
+  }
+  .cat-card.tall .body { padding: 36px; }
+  .cat-card .num { color: var(--blue); margin-bottom: 10px; display: block; }
+  .cat-card .name {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: 28px; letter-spacing: -0.02em; line-height: 1;
+  }
+  .cat-card.tall .name { font-size: clamp(40px, 4.5vw, 64px); }
+  .cat-card .sub { color: rgba(255,255,255,0.55); margin-top: 8px; font-size: 13px; max-width: 320px; }
+
+  .cat-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 10px 14px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--paper);
+    transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+    flex-shrink: 0;
+  }
+  .cat-card:hover .cat-cta { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+  .cat-card .accent-line {
+    position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: var(--blue); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+    z-index: 4;
+  }
+  .cat-card:hover .accent-line { transform: scaleX(1); }
+
+  /* ===== FEATURED PRODUCTS ===== */
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .featured-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 32px;
+  }
+  .featured-foot .note { color: var(--steel); font-size: 13px; }
+
+  /* ===== SERVICES (mechanic shop) ===== */
+  .services {
+    background: #0F1B33;
+    color: var(--paper);
+    padding: clamp(80px, 9vw, 120px) 0;
+    position: relative; overflow: hidden;
+  }
+  .services::before {
+    content: ''; position: absolute;
+    top: -100px; left: -100px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(21,71,240,0.22), transparent 65%);
+    pointer-events: none;
+  }
+  .svc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(40px, 5vw, 80px);
+    align-items: start;
+    position: relative;
+  }
+  .svc-head .eyebrow {
+    color: var(--blue);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 22px;
+  }
+  .svc-head .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--blue); }
+  .svc-head h2 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: clamp(32px, 4.2vw, 56px); letter-spacing: -0.022em; line-height: 1.0;
+    margin-bottom: 24px;
+  }
+  .svc-head h2 .italic { font-style: italic; font-weight: 500; }
+  .svc-head .lede {
+    color: rgba(255,255,255,0.78); font-size: 16px; line-height: 1.6;
+    max-width: 440px;
+    margin-bottom: 32px;
+  }
+  .svc-head .lede strong { color: var(--paper); font-weight: 600; }
+  .svc-meta {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 36px; padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .svc-meta > div { padding: 4px 20px 4px 0; border-right: 1px solid rgba(255,255,255,0.15); }
+  .svc-meta > div:first-child { padding-left: 0; }
+  .svc-meta > div:not(:first-child) { padding-left: 20px; }
+  .svc-meta > div:last-child { border-right: 0; padding-right: 0; }
+  .svc-meta .k { color: rgba(255,255,255,0.55); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .svc-meta .v { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; margin-top: 6px; letter-spacing: -0.01em; }
+  .svc-cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-on-blue { background: var(--paper); color: var(--blue); }
+  .btn-on-blue:hover { background: var(--ink); color: var(--paper); }
+  .btn-blue-ghost { border-color: rgba(255,255,255,0.4); color: var(--paper); }
+  .btn-blue-ghost:hover { border-color: var(--paper); background: rgba(255,255,255,0.08); color: var(--paper); }
+
+  /* services price list */
+  .svc-list {
+    border-top: 1px solid rgba(255,255,255,0.18);
+  }
+  .svc-item {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 20px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    transition: padding-left var(--t-fast);
+    cursor: pointer;
+  }
+  .svc-item:hover { padding-left: 8px; }
+  .svc-item .n {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--blue); letter-spacing: 0.06em;
+  }
+  .svc-item .name {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: clamp(18px, 1.6vw, 22px); letter-spacing: -0.012em; line-height: 1.2;
+  }
+  .svc-item .desc { color: rgba(255,255,255,0.65); font-size: 13px; margin-top: 4px; }
+  .svc-item .price {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(18px, 1.8vw, 24px); letter-spacing: -0.012em;
+    white-space: nowrap;
+  }
+  .svc-item .price small { font-weight: 500; font-size: 0.6em; color: rgba(255,255,255,0.5); }
+
+  /* ===== WHY ===== */
+  .why { background: var(--paper); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .why-item {
+    padding: 56px 40px 56px 0;
+    border-right: 1px solid var(--line);
+  }
+  .why-item:first-child { padding-left: 0; }
+  .why-item:last-child { border-right: 0; padding-right: 0; padding-left: 40px; }
+  .why-item:nth-child(2) { padding-left: 40px; }
+  .why-num { color: var(--blue); margin-bottom: 28px; }
+  .why-icon { width: 48px; height: 48px; color: var(--ink); margin-bottom: 24px; }
+  .why-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 12px; }
+  .why-text { color: var(--steel); font-size: 15px; line-height: 1.55; max-width: 320px; }
+
+  /* ===== ABOUT ===== */
+  .about {
+    background: var(--ink);
+    color: var(--paper);
+    padding: clamp(80px, 10vw, 140px) 0;
+    overflow: hidden;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+  .about-num { color: var(--blue); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .about-num::before { content: ''; width: 22px; height: 1px; background: var(--blue); }
+  .about h2 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: clamp(34px, 4.4vw, 56px); letter-spacing: -0.02em; line-height: 1.0;
+  }
+  .about h2 .blue { color: var(--blue); }
+  .about-body { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.65; color: rgba(255,255,255,0.78); }
+  .about-body .highlight { color: var(--paper); font-weight: 600; }
+  .about-meta {
+    display: flex; gap: 48px; flex-wrap: wrap;
+    margin-top: 40px; padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .about-meta .k { color: rgba(255,255,255,0.5); }
+  .about-meta .v { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; margin-top: 6px; }
+
+  /* ===== CTA STRIP ===== */
+  .cta-strip {
+    padding: clamp(56px, 7vw, 96px) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cta-strip-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr;
+    gap: 48px; align-items: center;
+  }
+  .cta-strip h2 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: clamp(28px, 3.5vw, 44px); letter-spacing: -0.02em; line-height: 1.05;
+  }
+  .cta-strip .right { display: flex; gap: 12px; justify-content: end; flex-wrap: wrap; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; min-height: 0; }
+    .hero-visual { max-width: 540px; }
+    .cat-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 360px 280px 280px;
+    }
+    .cat-card.tall { grid-column: 1 / -1; grid-row: 1; }
+    .cat-grid > a:nth-child(4) { grid-column: 1 / -1 !important; }
+    .featured-grid { grid-template-columns: repeat(2, 1fr); }
+    .svc-grid { grid-template-columns: 1fr; gap: 40px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-item { border-right: 0; border-bottom: 1px solid var(--line); padding: 40px 0 !important; }
+    .why-item:last-child { border-bottom: 0; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .cta-strip-grid { grid-template-columns: 1fr; gap: 24px; }
+    .cta-strip .right { justify-content: start; }
+  }
+  @media (max-width: 720px) {
+    .hero-strip { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .hero-strip > div { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+    .hero-strip > div:nth-last-child(-n+2) { border-bottom: 0; padding-bottom: 0; }
+    .svc-meta { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+    .svc-meta > div:nth-child(2n) { border-right: 0; padding-right: 0; }
+    .svc-meta > div:nth-child(2n+1) { padding-left: 0; border-right: 1px solid rgba(255,255,255,0.15); padding-right: 20px; }
+    .cat-grid { grid-template-columns: 1fr; grid-template-rows: 320px 240px 240px; }
+    .cat-card.tall .name { font-size: 40px; }
+    .featured-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .about-meta { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo" aria-label="Fine Auto Parts home">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M4 8 L12 4 L20 8 L20 16 L12 20 L4 16 Z" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="3" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="logo-text">
+        <span class="l1">FINE AUTO PARTS</span>
+        <span class="l2">EST. BRAMPTON ON</span>
+      </span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html"   class="nav-link" data-path="index.html">Home</a>
+      <a href="shop.html" class="nav-link" data-path="shop.html">Shop<span class="soon-badge">Soon</span></a>
+      <a href="about.html"   class="nav-link" data-path="about.html">About</a>
+      <a href="contact.html" class="nav-link" data-path="contact.html">Contact</a>
+    </div>
+
+    <div class="nav-right">
+      <button class="nav-burger" aria-label="Menu" aria-expanded="false">
+        <svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="2"><line x1="0" y1="2" x2="18" y2="2"/><line x1="0" y1="12" x2="18" y2="12"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="nav-drawer" aria-label="Mobile menu">
+  <a href="index.html">Home</a><a href="shop.html">Shop<span class="soon-badge">Soon</span></a><a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  
+  <div class="drawer-foot">246 Rutherford Rd S #9, Brampton, ON · (905) 999-0000</div>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-eyebrow mono a a1">Auto Parts · Brampton, ON · Since 2011</div>
+      <h1 class="a a2">Quality auto<br>parts, delivered<br><span class="blue">across</span> <span class="italic">Canada.</span></h1>
+      <p class="hero-sub a a3">Bumpers, fenders, lights, engines, brakes &mdash; sourced directly, priced honestly, and shipped from our Brampton warehouse. No guesswork. No middlemen.</p>
+      <div class="hero-cta-row a a4">
+        <a href="contact.html" class="btn btn-primary btn-lg">Find My Part <span class="arrow"></span></a>
+        <a href="#services" class="btn btn-ghost btn-lg">View services</a>
+        <div class="meta">In stock <strong>12,000+</strong> SKUs</div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="ph" data-ph="[ hero · engine bay / parts shelf ]"></div>
+      <div class="hero-visual-tag a a3">
+        <div class="k mono">Today&rsquo;s pick</div>
+        <div class="v">Brembo Front Rotor Set <small>SKU 09.A532.10</small></div>
+      </div>
+    </div>
+
+    <div class="hero-strip a a5" style="grid-column: 1 / -1;">
+      <div><div class="num">12,000<span class="accent">+</span></div><div class="lbl mono">SKUs in stock</div></div>
+      <div><div class="num">48<span class="accent">h</span></div><div class="lbl mono">Avg. shipping</div></div>
+      <div><div class="num">240<span class="accent">+</span></div><div class="lbl mono">Makes &amp; models</div></div>
+      <div><div class="num">15<span class="accent">yr</span></div><div class="lbl mono">In Brampton</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES (mechanic shop) ==================== -->
+<section class="services" id="services">
+  <div class="container svc-grid">
+    <div class="svc-head reveal">
+      <div class="eyebrow mono">Service shop · in the same building</div>
+      <h2>Not just parts.<br>We turn the<br><span class="italic">wrenches</span> too.</h2>
+      <p class="lede">Three service bays attached to the warehouse. Licensed Class A mechanic on staff &mdash; <strong>same team that picks your parts puts them on your car.</strong> Book in person or call ahead, walk-in for quick jobs when a bay is open.</p>
+
+      <div class="svc-cta-row">
+        <a href="contact.html" class="btn btn-on-blue btn-lg">Book a service <span class="arrow"></span></a>
+        <a href="tel:+19059990000" class="btn btn-blue-ghost btn-lg">(905) 999-0000</a>
+      </div>
+
+      <div class="svc-meta">
+        <div>
+          <div class="k">Service bays</div>
+          <div class="v">3</div>
+        </div>
+        <div>
+          <div class="k">Shop rate</div>
+          <div class="v">$89 / hour</div>
+        </div>
+        <div>
+          <div class="k">Lead mechanic</div>
+          <div class="v">Class A · 22 yrs</div>
+        </div>
+        <div>
+          <div class="k">Avg. turnaround</div>
+          <div class="v">Same day</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d1">
+      <div class="svc-list">
+        <a class="svc-item" href="contact.html">
+          <span class="n">01</span>
+          <div>
+            <div class="name">Brakes &mdash; pads &amp; rotors</div>
+            <div class="desc">Inspection, replacement, bedding-in. Parts + labor.</div>
+          </div>
+          <div class="price">from $89<small>/axle</small></div>
+        </a>
+        <a class="svc-item" href="contact.html">
+          <span class="n">02</span>
+          <div>
+            <div class="name">Oil &amp; filter change</div>
+            <div class="desc">Synthetic or conventional. Top up the rest while we&rsquo;re in there.</div>
+          </div>
+          <div class="price">from $69</div>
+        </a>
+        <a class="svc-item" href="contact.html">
+          <span class="n">03</span>
+          <div>
+            <div class="name">4-wheel alignment</div>
+            <div class="desc">Hunter laser alignment, printed before/after readout.</div>
+          </div>
+          <div class="price">$129</div>
+        </a>
+        <a class="svc-item" href="contact.html">
+          <span class="n">04</span>
+          <div>
+            <div class="name">Suspension &amp; shocks</div>
+            <div class="desc">Struts, shocks, control arms, bushings. Estimate first.</div>
+          </div>
+          <div class="price">est.<small>/quote</small></div>
+        </a>
+        <a class="svc-item" href="contact.html">
+          <span class="n">05</span>
+          <div>
+            <div class="name">Diagnostics (OBD-II)</div>
+            <div class="desc">Pull codes, trace electrical faults, give you a straight answer.</div>
+          </div>
+          <div class="price">$89</div>
+        </a>
+        <a class="svc-item" href="contact.html">
+          <span class="n">06</span>
+          <div>
+            <div class="name">Pre-purchase inspection</div>
+            <div class="desc">Used-car walk-around. Two-page report you can show the seller.</div>
+          </div>
+          <div class="price">$149</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MARQUEE ==================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Honda</span><span>Toyota</span><span>Ford</span><span>Chevrolet</span><span>Hyundai</span><span>Nissan</span><span>Kia</span><span>Mazda</span><span>Subaru</span><span>Volkswagen</span><span>BMW</span><span>Mercedes-Benz</span><span>Audi</span><span>Acura</span><span>Lexus</span><span>Jeep</span><span>RAM</span><span>GMC</span>
+    <span>Honda</span><span>Toyota</span><span>Ford</span><span>Chevrolet</span><span>Hyundai</span><span>Nissan</span><span>Kia</span><span>Mazda</span><span>Subaru</span><span>Volkswagen</span><span>BMW</span><span>Mercedes-Benz</span><span>Audi</span><span>Acura</span><span>Lexus</span><span>Jeep</span><span>RAM</span><span>GMC</span>
+  </div>
+</div>
+
+<!-- ==================== CATEGORIES ==================== -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="section-num mono">01 / Shop by category</div>
+        <h2 class="section-title display">Pick a system.<br>We&rsquo;ve got the part.</h2>
+      </div>
+      <p class="section-lede reveal d1">Three categories cover 80% of what walks through our door. Tap in to browse the full catalog &mdash; or call the shop and we&rsquo;ll source anything else.</p>
+    </div>
+
+    <div class="cat-grid">
+      <a class="cat-card tall reveal" href="contact.html">
+        <span class="accent-line"></span>
+        <div class="ph" data-ph="[ body / panels photo ]"></div>
+        <div class="veil"></div>
+        <div class="body">
+          <div>
+            <span class="num mono">01</span>
+            <div class="name">Body<br>Parts</div>
+            <div class="sub">Bumpers, fenders, hoods, mirrors, grilles, lighting</div>
+          </div>
+          <span class="cat-cta">Browse <svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 5 H9 M5 1 L9 5 L5 9"/></svg></span>
+        </div>
+      </a>
+
+      <a class="cat-card reveal d1" href="contact.html">
+        <span class="accent-line"></span>
+        <div class="ph" data-ph="[ engine block ]"></div>
+        <div class="veil"></div>
+        <div class="body">
+          <div><span class="num mono">02</span><div class="name">Engine</div></div>
+          <span class="cat-cta">Browse <svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 5 H9 M5 1 L9 5 L5 9"/></svg></span>
+        </div>
+      </a>
+
+      <a class="cat-card reveal d2" href="contact.html">
+        <span class="accent-line"></span>
+        <div class="ph" data-ph="[ brake rotor ]"></div>
+        <div class="veil"></div>
+        <div class="body">
+          <div><span class="num mono">03</span><div class="name">Brakes</div></div>
+          <span class="cat-cta">Browse <svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 5 H9 M5 1 L9 5 L5 9"/></svg></span>
+        </div>
+      </a>
+
+      <a class="cat-card reveal d2" href="contact.html" style="grid-column: 2 / span 2;">
+        <span class="accent-line"></span>
+        <div class="ph" data-ph="[ shelves / inventory ]"></div>
+        <div class="veil"></div>
+        <div class="body">
+          <div><span class="num mono">+</span><div class="name" style="font-size: 24px; line-height:1.15;">Suspension, exhaust, electrical &amp; more</div></div>
+          <span class="cat-cta">Full catalog <svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M1 5 H9 M5 1 L9 5 L5 9"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FEATURED PRODUCTS ==================== -->
+<section class="section" style="background: var(--cream);">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="section-num mono">02 / Best sellers this week</div>
+        <h2 class="section-title display">Moving fast.<br>In stock today.</h2>
+      </div>
+      <p class="section-lede reveal d1">Six picks from this week&rsquo;s warehouse pulls &mdash; ready to ship the same day.</p>
+    </div>
+
+    <div class="featured-grid">
+      <a class="pcard reveal" href="product.html">
+        <span class="pcard-tag blue">Best seller</span>
+        <div class="pcard-img ph" data-ph="[ brake rotor ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">SKU&nbsp; 09.A532.10</span>
+          <span class="pcard-name">Brembo Front Brake Rotor Set</span>
+          <span class="pcard-fits">Fits Honda Civic 2016&ndash;2021</span>
+          <div class="pcard-foot">
+            <span class="pcard-price">$184.00</span>
+            <span class="pcard-stock">In stock</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="pcard reveal d1" href="product.html">
+        <div class="pcard-img ph" data-ph="[ headlight assy ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">SKU&nbsp; HL-CR-19-LH</span>
+          <span class="pcard-name">LED Headlight Assembly, Left</span>
+          <span class="pcard-fits">Toyota Corolla 2019&ndash;2022</span>
+          <div class="pcard-foot">
+            <span class="pcard-price">$329.00</span>
+            <span class="pcard-stock">In stock</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="pcard reveal d2" href="product.html">
+        <span class="pcard-tag">-15%</span>
+        <div class="pcard-img ph" data-ph="[ front bumper ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">SKU&nbsp; BMP-F150-21</span>
+          <span class="pcard-name">Front Bumper Cover, Primed</span>
+          <span class="pcard-fits">Ford F-150 2021&ndash;2023</span>
+          <div class="pcard-foot">
+            <span class="pcard-price">$412.00</span>
+            <span class="pcard-stock low">Only 3 left</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="pcard reveal d3" href="product.html">
+        <div class="pcard-img ph" data-ph="[ oxygen sensor ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">SKU&nbsp; O2-D234-4</span>
+          <span class="pcard-name">Denso O2 Oxygen Sensor</span>
+          <span class="pcard-fits">Universal, 4-wire</span>
+          <div class="pcard-foot">
+            <span class="pcard-price">$78.00</span>
+            <span class="pcard-stock">In stock</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="pcard reveal" href="product.html">
+        <div class="pcard-img ph" data-ph="[ side mirror ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">SKU&nbsp; MIR-RAV-LH</span>
+          <span class="pcard-name">Side Mirror Assembly, Power Fold</span>
+          <span class="pcard-fits">Toyota RAV4 2019&ndash;2023</span>
+          <div class="pcard-foot">
+            <span class="pcard-price">$148.00</span>
+            <span class="pcard-stock">In stock</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="pcard reveal d1" href="product.html">
+        <span class="pcard-tag">New</span>
+        <div class="pcard-img ph" data-ph="[ control arm ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">SKU&nbsp; CTRL-CIV-FR</span>
+          <span class="pcard-name">Lower Control Arm, Front Right</span>
+          <span class="pcard-fits">Honda Civic 2016&ndash;2021</span>
+          <div class="pcard-foot">
+            <span class="pcard-price">$92.00</span>
+            <span class="pcard-stock">In stock</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="pcard reveal d2" href="product.html">
+        <div class="pcard-img ph" data-ph="[ alternator ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">SKU&nbsp; ALT-SIL-150A</span>
+          <span class="pcard-name">Alternator 150A, Reman</span>
+          <span class="pcard-fits">Chevy Silverado 2014&ndash;2018</span>
+          <div class="pcard-foot">
+            <span class="pcard-price">$224.00</span>
+            <span class="pcard-stock">In stock</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="pcard reveal d3" href="product.html">
+        <span class="pcard-tag">Best price</span>
+        <div class="pcard-img ph" data-ph="[ air filter ]"></div>
+        <div class="pcard-body">
+          <span class="pcard-sku">SKU&nbsp; AF-K&amp;N-33</span>
+          <span class="pcard-name">K&amp;N Air Filter, Drop-in</span>
+          <span class="pcard-fits">Multi-fit, see listing</span>
+          <div class="pcard-foot">
+            <span class="pcard-price">$54.00</span>
+            <span class="pcard-stock">In stock</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    </div>
+</section>
+
+
+<!-- ==================== WHY ==================== -->
+<section class="section why">
+  <div class="container">
+    <div class="section-head">
+      <div class="reveal">
+        <div class="section-num mono">03 / Why us</div>
+        <h2 class="section-title display">Built on the basics<br>done right.</h2>
+      </div>
+      <p class="section-lede reveal d1">We&rsquo;re a parts shop, not a marketing department. Three things matter &mdash; we get all three right, every order.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="why-num mono">01</div>
+        <div class="why-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 4 L42 12 V28 C42 36 33 42 24 44 C15 42 6 36 6 28 V12 Z"/><path d="M16 24 L22 30 L33 18" stroke-width="2"/></svg>
+        </div>
+        <div class="why-title">Genuine quality parts.</div>
+        <div class="why-text">OEM and OEM-equivalent only. Every SKU is sourced through verified suppliers and inspected before it ships.</div>
+      </div>
+      <div class="why-item reveal d1">
+        <div class="why-num mono">02</div>
+        <div class="why-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="14" width="26" height="20"/><path d="M30 20 H40 L44 26 V34 H30 Z"/><circle cx="13" cy="38" r="4"/><circle cx="36" cy="38" r="4"/></svg>
+        </div>
+        <div class="why-title">Fast Canada-wide shipping.</div>
+        <div class="why-text">In-stock orders ship within 48 hours from our Brampton warehouse &mdash; coast to coast, tracked end to end.</div>
+      </div>
+      <div class="why-item reveal d2">
+        <div class="why-num mono">03</div>
+        <div class="why-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 6 C15 6 8 13 8 22 V34 C8 37 10 39 13 39 H16 V27 H12 V22 C12 15 17 10 24 10 C31 10 36 15 36 22 V27 H32 V39 H35 C38 39 40 37 40 34 V22 C40 13 33 6 24 6 Z"/><path d="M32 39 V42 C32 45 29 46 25 46 H22"/></svg>
+        </div>
+        <div class="why-title">Real support, real people.</div>
+        <div class="why-text">Not sure which part fits? Call the shop. A parts specialist will look it up and confirm fit before you check out.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <div class="about-num mono">04 / About</div>
+      <h2>Your trusted<br>source for auto<br>parts in <span class="blue">Brampton.</span></h2>
+    </div>
+    <div class="reveal d1">
+      <p class="about-body">Fine Auto Parts has been supplying body, engine and brake components to mechanics, body shops and DIY owners across the GTA &mdash; and the rest of Canada &mdash; from a single warehouse on Rutherford Road. <span class="highlight">We keep the inventory deep, the prices honest, and the answers straight.</span> If we don&rsquo;t have it on the shelf, we&rsquo;ll tell you, and we&rsquo;ll usually have it ordered before you hang up.</p>
+      <div class="about-meta">
+        <div><div class="k mono">Founded</div><div class="v">2011</div></div>
+        <div><div class="k mono">Warehouse</div><div class="v">18,000 ft²</div></div>
+        <div><div class="k mono">Ships from</div><div class="v">Brampton, ON</div></div>
+      </div>
+      <div style="margin-top: 40px;">
+        <a href="about.html" class="btn btn-ghost" style="border-color: rgba(255,255,255,0.25); color: var(--paper);">Read our story <span class="arrow"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA STRIP ==================== -->
+<section class="cta-strip">
+  <div class="container cta-strip-grid">
+    <h2 class="reveal display">Can&rsquo;t find what you&rsquo;re looking for?<br><span style="color: var(--steel);">Tell us the year, make &amp; model — we&rsquo;ll source it.</span></h2>
+    <div class="right reveal d1">
+      <a href="contact.html" class="btn btn-primary btn-lg">Request a part <span class="arrow"></span></a>
+      <a href="tel:+19059990000" class="btn btn-ghost btn-lg">(905) 999-0000</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo">
+          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8 L12 4 L20 8 L20 16 L12 20 L4 16 Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span>
+          <span class="logo-text"><span class="l1">FINE AUTO PARTS</span><span class="l2">EST. BRAMPTON ON</span></span>
+        </a>
+        <p class="foot-blurb">Brampton&rsquo;s no-nonsense auto parts source since 2011. Body, engine, brakes and everything in between — shipped Canada-wide.</p>
+      </div>
+      <div>
+        <div class="foot-title">Services</div>
+        <div class="foot-list">
+          <a href="index.html#services">Brakes &amp; rotors</a>
+          <a href="index.html#services">Oil change</a>
+          <a href="index.html#services">4-wheel alignment</a>
+          <a href="index.html#services">Suspension</a>
+          <a href="index.html#services">Diagnostics</a>
+          <a href="contact.html">Book a service</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-title">Company</div>
+        <div class="foot-list">
+          <a href="about.html">About us</a>
+          <a href="contact.html">Contact</a>
+          <a href="contact.html#hours">Hours &amp; location</a>
+          <a href="#">Careers</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-title">Visit</div>
+        <div class="foot-list" style="color: rgba(255,255,255,0.85); font-size: 14px;">
+          <span>246 Rutherford Rd S #9<br>Brampton, ON&nbsp; L6W 3N3</span>
+          <a href="tel:+19059990000">(905) 999-0000</a>
+          <a href="mailto:parts@fineautoparts.ca">parts@fineautoparts.ca</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <div>© 2026 Fine Auto Parts Inc. &nbsp;·&nbsp; Brampton, Ontario, Canada</div>
+      <div style="display:flex; gap:24px;">
+        <a href="#">Privacy</a>
+        <a href="#">Returns &amp; warranty</a>
+        <a href="#">Shipping</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+  // hero entrance
+  window.addEventListener('load', () => {
+    requestAnimationFrame(() => document.querySelector('.hero').classList.add('loaded'));
+  });
+  setTimeout(() => document.querySelector('.hero')?.classList.add('loaded'), 300);
+</script>
+</body>
+</html>
